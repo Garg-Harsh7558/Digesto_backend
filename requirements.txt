@@ -1,0 +1,14 @@
+langchain
+python-dotenv
+langchain-mistralai
+langchain-groq
+langchain-text-splitters
+pypdf
+langchain_huggingface
+sentence-transformers
+pinecone
+# langchain_pinecone
+langchain-pinecone>=0.3.0
+fastapi
+uvicorn
+python-multipart
