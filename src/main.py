@@ -1,8 +1,10 @@
 import io
+from src.langchain.embedding.search_embedding import vector_search
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from src.langchain.pdf_reader import Pdf_reader
 from src.langchain.text_splitters import text_splitter
 from src.langchain.embedding.embedding_llm_model import embedding_llm
+from src.langchain.embedding.search_embedding import vector_search
 
 app=FastAPI()
 
@@ -20,3 +22,8 @@ async def upload_pdf(file: UploadFile = File(...)):
   return {
     "filename": embed
   }
+
+@app.post("/search-rag")
+async def search(question:str):
+  results=vector_search(question)
+  return {"results":results}
