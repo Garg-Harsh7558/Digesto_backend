@@ -12,3 +12,4 @@ langchain-pinecone>=0.3.0
 fastapi
 uvicorn
 python-multipart
+rich

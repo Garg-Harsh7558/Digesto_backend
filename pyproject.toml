@@ -19,6 +19,7 @@ dependencies = [
     "pypdf>=7.4.2",
     "python-dotenv>=1.2.4",
     "python-multipart>=0.0.37",
+    "rich>=15.0.0",
     "sentence-transformers>=6.3.0",
     "uvicorn>=0.58.0",
 ]
