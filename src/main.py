@@ -1,6 +1,6 @@
 import io
 from langchain_core.prompts import ChatPromptTemplate
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, UploadFile, Body
 from src.langchain.chat_llm_model import llm_model
 from src.langchain.messages import message,chat_history
 from src.langchain.embedding.search_embedding import vector_search
@@ -13,6 +13,7 @@ from rich.markdown import Markdown
 from fastapi.middleware.cors import CORSMiddleware
 
 console = Console()
+app=FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,7 +23,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app=FastAPI()
 
 @app.post("/upload-pdf")
 async def upload_pdf(file: UploadFile = File(...)):
@@ -40,7 +40,10 @@ async def upload_pdf(file: UploadFile = File(...)):
   }
 
 @app.post("/generate-llm")
-async def search(question:str):
+async def search(question:dict):
+  print(dict)
+  question=question.get("question")
+  
   rag_results=vector_search(question)
   
   context = "\n\n".join(doc.page_content for doc in rag_results)
