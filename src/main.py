@@ -1,5 +1,4 @@
 import io
-from src.langchain.llm_response_filtering import llm_response_filter
 from langchain_core.prompts import ChatPromptTemplate
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from src.langchain.chat_llm_model import llm_model
@@ -47,12 +46,9 @@ async def search(question:str):
   context = "\n\n".join(doc.page_content for doc in rag_results)
   ragged_query = f"{question}\n\n----In the context of----:\n{context}"
   response=llm_model(message,chat_history,ragged_query)
-  filtered_response=llm_response_filter(response)
   console.print(Markdown(response))
   chat_history.append(("human",question))
   chat_history.append(("ai",response))
   return {"llm_response":response,
   "chat_history":chat_history,
-  "question":question,
-  "ai_response":filtered_response
-  }
+  "question":question  }
