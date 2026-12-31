@@ -4,6 +4,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile, Body
 from src.langchain.chat_llm_model import llm_model
 from src.langchain.messages import message,chat_history
 from src.langchain.embedding.search_embedding import vector_search
+from src.langchain.embedding.deleteEmbeddings import delete_all
 from src.langchain.pdf_reader import Pdf_reader
 from src.langchain.text_splitters import text_splitter
 from src.langchain.embedding.embedding_llm_model import embedding_llm
@@ -55,3 +56,13 @@ async def search(question:dict):
   return {"llm_response":response,
   "chat_history":chat_history,
   "question":question  }
+
+@app.post("/clearchat")
+async def clear_chat():
+  try:
+    chat_history.clear()
+    result=delete_all()
+    return result
+  except Exception as e:
+    raise HTTPException(status_code=500,detail=str(e))
+    
