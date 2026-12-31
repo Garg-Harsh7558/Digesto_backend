@@ -11,6 +11,8 @@ def llm_model(message,prompt,question):
   try: 
     llm=message|llm|StrOutputParser()
     result=llm.invoke({"chat_history": prompt,"human":question})
+  
     return result
   except Exception as e:
     print(e)
+    return("Something went wrong. Please try again")
