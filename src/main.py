@@ -26,7 +26,7 @@ app.add_middleware(
 
 @app.get("/")
 def start():
-  return {"message": "Welcome to the PDF Digester API"}:
+  return {"message": "Welcome to the PDF Digester API"}
   
 
 @app.post("/upload-pdf")
