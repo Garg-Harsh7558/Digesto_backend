@@ -40,8 +40,7 @@ vectorstore = PineconeVectorStore(
     index=index,
     embedding=embed_model,
     )
-def embedding_llm(splitted_doc:Document):
-
-    vectorstore.add_documents(splitted_doc)
-    return {"embedding successful"}
+def embedding_llm(splitted_doc: list[Document]):
+    vectorstore.add_documents(splitted_doc, async_req=False)
+    return {"message": "embedding successful"}
 
