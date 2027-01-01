@@ -24,6 +24,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def start():
+  return {"message": "Welcome to the PDF Digester API"}:
+  
 
 @app.post("/upload-pdf")
 async def upload_pdf(file: UploadFile = File(...)):
