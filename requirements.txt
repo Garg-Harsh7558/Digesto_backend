@@ -1,6 +1,6 @@
 langchain
 python-dotenv
-langchain-mistralai
+# langchain-mistralai
 langchain-groq
 langchain-text-splitters
 pypdf
